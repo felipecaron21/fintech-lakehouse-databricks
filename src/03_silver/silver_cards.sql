@@ -56,3 +56,4 @@ FROM STREAM(cartoes_validadas)
 KEYS (id)
 SEQUENCE BY STRUCT(_ingerido_em, _arquivo_origem)
 STORED AS SCD TYPE 1;
+
