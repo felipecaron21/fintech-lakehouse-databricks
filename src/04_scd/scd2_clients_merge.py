@@ -18,6 +18,11 @@
 
 # COMMAND ----------
 
+# MAGIC %md
+# MAGIC ### Tipagem e Estrutura
+
+# COMMAND ----------
+
 # MAGIC %sql
 # MAGIC CREATE OR REPLACE TEMPORARY VIEW clientes_tipadas_merge
 # MAGIC COMMENT 'view de cliente tipada e estruturada (merge)'
@@ -50,3 +55,34 @@
 # MAGIC SELECT
 # MAGIC     COUNT(*)
 # MAGIC FROM clientes_tipadas_merge;
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Atualização com MERGE + SCD TYPE 2
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC CREATE TABLE IF NOT EXISTS lab.clientes_scd2 (
+# MAGIC     id STRING,
+# MAGIC     name STRING,
+# MAGIC     ssn STRING,
+# MAGIC     email STRING,
+# MAGIC     current_age INT,
+# MAGIC     retirement_age INT,
+# MAGIC     data_nascimento DATE,
+# MAGIC     gender STRING,
+# MAGIC     address STRING,
+# MAGIC     latitude DOUBLE,
+# MAGIC     longitude DOUBLE,
+# MAGIC     renda_per_capita DECIMAL(12, 2),
+# MAGIC     renda_anual DECIMAL(12, 2),
+# MAGIC     divida_total DECIMAL(12, 2),
+# MAGIC     credit_score INT,
+# MAGIC     num_credit_cards INT,
+# MAGIC     valid_from TIMESTAMP,
+# MAGIC     valid_to TIMESTAMP,
+# MAGIC     is_current BOOLEAN
+# MAGIC )
+# MAGIC COMMENT 'tabela de clientes (merge manual)'
